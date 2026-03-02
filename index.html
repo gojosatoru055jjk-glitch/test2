@@ -151,6 +151,27 @@
             justify-content: center;
             align-items: center;
         }
+        #screensaver-container{
+            z-index: 999;
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+            display: none;
+            transform: rotate(90deg);
+            pointer-events: none;
+
+        }
+
+        ::webkit-scrollbar{
+            display: none;
+        }
+
+        #myVideo{
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            object-fit: cover;
+        }
 
 
     </style>
@@ -158,6 +179,11 @@
 <body>
 
 <div class="rotate-wrapper">
+    <div id="screensaver-container">
+    <video id="myVideo" class="video-bg" muted playsinline controls>
+        <source src="" type="video/mp4">
+    </video>
+    </div>
     <div class="container">
         <div class="header">
             <h2>CURRENCY EXCHANGE</h2>
@@ -323,7 +349,56 @@
 updateRates();
 //setInterval(updateRates, 120000);
 </script>
+<script>
+    const video = document.getElementById('myVideo');
+    const screensaver = document.getElementById('screensaver-container');
+    
+    // 1. Danh sách video của bạn
+    const playlist = ["0226.mp4", "0227.mp4"];
+    let currentVideoIndex = 0;
+    let timeout;
+    const IDLE_TIME = 5000; // 10 giây
 
+    // 2. Hàm để đổi video
+    function loadVideo(index) {
+        video.src = playlist[index];
+        video.load();
+        video.play().catch(e => console.log("Chờ tương tác để phát..."));
+    }
+
+    // 3. Sự kiện khi video hiện tại kết thúc
+    video.onended = function() {
+        currentVideoIndex++; // Tăng chỉ số video lên 1
+        
+        // Nếu hết danh sách thì quay lại video đầu tiên
+        if (currentVideoIndex >= playlist.length) {
+            currentVideoIndex = 0;
+        }
+        
+        loadVideo(currentVideoIndex);
+    };
+
+    function showScreensaver() {
+        screensaver.style.display = 'block';
+        currentVideoIndex = 0; // Luôn bắt đầu từ video đầu tiên khi hiện screensaver
+        loadVideo(currentVideoIndex);
+    }
+
+    function hideScreensaver() {
+        if (screensaver.style.display === 'block') {
+            screensaver.style.display = 'none';
+            video.pause();
+        }
+        clearTimeout(timeout);
+        timeout = setTimeout(showScreensaver, IDLE_TIME);
+    }
+
+    // Theo dõi tương tác để reset bộ đếm
+    window.onload = hideScreensaver;
+    window.onmousemove = hideScreensaver;
+    window.onmousedown = hideScreensaver;
+    window.onkeydown = hideScreensaver;
+</script>
 </body>
 </html>
 
