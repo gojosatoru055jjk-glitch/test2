@@ -78,12 +78,12 @@
 
         td , .currency_code{
             padding: 23px 10px;
-            font-size: 1.25rem;
+            font-size: 1.4rem;
             
         }
 
         .Foreign_Currency{
-            width: 62%;
+            width: 75%;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -95,7 +95,7 @@
         }
 
         .header-code{
-            margin-left: 35px;
+            margin-left: 100px;
         }
 
         .header-rate{
@@ -138,7 +138,7 @@
         .rate .text{
             width: 80px;
             text-align: right;
-            padding-left: 60px;
+            padding-left: 40px;
         }
 
         .br-gray{
@@ -171,7 +171,11 @@
             height: 100%;
             background-color: #000;
             object-fit: cover;
+            pointer-events: none;
+            user-select: none;
         }
+
+        /* Ẩn tất cả các thành phần điều khiển mặc định của trình duyệt */
 
 
     </style>
@@ -179,11 +183,6 @@
 <body>
 
 <div class="rotate-wrapper">
-    <div id="screensaver-container">
-    <video id="myVideo" class="video-bg" muted playsinline controls>
-        <source src="" type="video/mp4">
-    </video>
-    </div>
     <div class="container">
         <div class="header">
             <h2>CURRENCY EXCHANGE</h2>
